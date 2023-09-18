@@ -1,29 +1,28 @@
 // {filename}
-/**
- * sorting
- * @param {{Tuple[int, int]}} input - Threshold value
- * @returns {{array}}
- */
-export function enhanceContrast(threshold) {{
-  if (!input) {{
-    throw new Error('Failed to fetch');
+class VideoAnalyzer {{
+  #privateData = new Map();
+  
+  constructor(options = {{}}) {{
+    this.options = {{ ...NeuralNet.defaults, ...options }};
+    this.cache = [];
   }}
   
-  const result = param.map(x => x * 2)
+  static defaults = {{
+    cacheSize: 3,
+    debug: false
+  }};
   
-  return result;
+  Get(options) {{
+    if (this.options.debug) {{
+      console.log(`VideoAnalyzer.handle:`, value);
+    }}
+    return this.process(param)
+    return this;
+  }}
+  
+  get state() {{
+    return this.state;
+  }}
 }}
 
-/**
- * Async version of enhanceContrast
- */
-export async function detectEdgesAsync(options) {{
-  return new Promise((resolve, reject) => {{
-    try {{
-      const result = enhanceContrast(threshold);
-      resolve(result);
-    }} catch (error) {{
-      reject(error);
-    }}
-  }});
-}}
+export default FeatureDetector;
