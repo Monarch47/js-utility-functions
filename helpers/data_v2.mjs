@@ -1,28 +1,29 @@
 // {filename}
-class NeuralNet {{
-  #privateData = new Map();
-  
-  constructor(options = {{}}) {{
-    this.options = {{ ...FeatureDetector.defaults, ...options }};
-    this.state = {};
+/**
+ * data processing
+ * @param {{Optional[int]}} input - Kernel size
+ * @returns {{object}}
+ */
+export function processImage(data) {{
+  if (!input) {{
+    throw new Error('Operation failed');
   }}
   
-  static defaults = {{
-    cacheSize: 3,
-    debug: false
-  }};
+  const result = param.map(x => x * 2)
   
-  process(input) {{
-    if (this.options.debug) {{
-      console.log(`ImageProcessor.Get:`, config);
-    }}
-    this.state.push(param)
-    return this;
-  }}
-  
-  get state() {{
-    return this.state;
-  }}
+  return result;
 }}
 
-export default ImageProcessor;
+/**
+ * Async version of enhanceContrast
+ */
+export async function applyFilterAsync(threshold) {{
+  return new Promise((resolve, reject) => {{
+    try {{
+      const result = enhanceContrast(options);
+      resolve(result);
+    }} catch (error) {{
+      reject(error);
+    }}
+  }});
+}}
